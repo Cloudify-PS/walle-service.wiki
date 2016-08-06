@@ -85,7 +85,7 @@ Install walle
 
 Before use walle must be configured
 Walle has two type of configuration
-- Enviromen configuration
+- Enviroment configuration
 - Database configuration
 
 ### Enviroment configuration
@@ -103,6 +103,43 @@ The custom configuration will be used.
 #### Database configuration
 
 This type is doing winth **walle-manage** utility.
+
+First setup variables:
+
+> export ENDPOINT_URL=http://192.168.0.10:5000
+
+> export TENANT_NAME=admin
+
+> export CLOUDIFY_HOST=172.25.1.75
+
+Prepare database:
+> walle-manage db upgrade
+
+Add endpoint:
+> walle-manage endpoints add --endpoint-url $ENDPOINT_URL --type openstack
+
+Add tenant:
+> walle-manage tenants add --endpoint-url $ENDPOINT_URL --type openstack --cloudify-host $CLOUDIFY_HOST --cloudify-port 80 --tenant $TENANT_NAME
+
+Configure limits:
+> walle-manage limits add --endpoint-url $ENDPOINT_URL --type openstack --tenant $TENANT_NAME --hard 100 --soft 90 --limit-type deployments
+
+Add approved plugins:
+> walle-manage approved-plugins add --from-file ../approved_plugins/approved_plugins_description.yaml
+
+Add user for walle management:
+> walle-manage users add --user root --password root
+
+Now walle readu to run.
+Run walle:
+
+> walle-service
+
+For testing is not neccessery use gunicorn.
+But if you want it, it can be installed and used:
+> pip install gunicorn
+
+> gunicorn -w ${WALLE_WORKERS} -b ${WALLE_HOST}:${WALLE_PORT} walle_api_server.cli.app:app
 
 
 ### Install cli
