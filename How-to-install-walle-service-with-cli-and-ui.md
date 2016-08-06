@@ -205,7 +205,8 @@ Stop service
 
 > service nginx stop
 
-Copy this file to /etc/nginx/sites-enabled/default:
+Copy this to file /etc/nginx/sites-enabled/default:
+
     upstream hpwidget-backend {
          server localhost:5000; 
        }
