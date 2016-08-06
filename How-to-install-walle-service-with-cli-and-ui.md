@@ -135,12 +135,102 @@ Run walle:
 
 > walle-service
 
+Press _Ctrl+C_ for stop service.
+
+Usally **walle-service** must bu running in foreground, you can do it
+
+> walle-service &
+
+Or use separate bash session. Don't fogot run
+> source configuration.sh
+
+if you using non default configration.
+
+Also you can use utulitie **tmux** for run several bash session in one ssh session.
+[More details about tmux.](https://tmux.github.io/)
+
 For testing is not neccessery use gunicorn.
 But if you want it, it can be installed and used:
 > pip install gunicorn
 
 > gunicorn -w ${WALLE_WORKERS} -b ${WALLE_HOST}:${WALLE_PORT} walle_api_server.cli.app:app
 
-
 ### Install cli
+For interact with walle service you must have atleast cli utility.
+
+Install wallecfy:
+> cd ~
+
+> git clone ......
+
+**wallecfy** has similar commands as **cfy**.
+
+Also wallecfy repo contains simple example for testing.
+
+> cd walle-cli/examples
+
+Edit inputs
+
+> vi inputs.yaml
+
+Upload blueprint
+
+> wallecfy blueprints upload -b nodecellar -f blueprint.yaml
+
+Create deployment
+
+> wallecfy deployments crate -d nodecellar -b nodecellar -i inputs.yaml
+
+Start execution
+
+> wallecfy executions start -w install -d nodecellar
+
 ### Install ui
+
+Also you can use walle service with usual cloudify manager ui.
+
+Download ui:
+
+> wget ....
+
+Unpack it:
+
+> tar zxvg walle-ui.tar.gz
+
+Install nginx
+
+> sudo apt-get install nginx
+
+Stop service
+
+> service nginx stop
+
+Copy this file to /etc/nginx/sites-enabled/default:
+    upstream hpwidget-backend {
+         server localhost:5000; 
+       }
+    server {
+       listen        80;
+       access_log    /var/log/nginx/access.log;
+       error_log     /var/log/nginx/error.log;
+       error_page    404    /404.html;
+       error_page    503    /503.html;
+       rewrite  ^/$  /index.html  last;
+       location /backend{
+          proxy_pass http://hpwidget-backend;
+       }
+     location / {
+      autoindex off;
+      root /home/ubuntu/www/walle/;
+     }
+    }
+
+
+Start service
+
+> service nginx start
+
+In browser open **vm_ip**  
+
+
+Thats all.
