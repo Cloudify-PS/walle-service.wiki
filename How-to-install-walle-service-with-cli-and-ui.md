@@ -89,11 +89,11 @@ Walle has two type of configuration
 - Database configuration
 
 ### Enviroment configuration
-First we must configure envirment. This type of configuration is doing
-with envirment variables.
+First we must configure enviroment. This type of configuration is doing
+with enviroment variables.
 
 Walle has default configuration. If you want change it,
-youm must wdit file ***configuration.sh**.
+youm must edit file ***configuration.sh**.
 And run one in each bash session.
 
 > source configuration.sh
@@ -102,9 +102,9 @@ The custom configuration will be used.
 
 #### Database configuration
 
-This type is doing winth **walle-manage** utility.
+This type is doing with **walle-manage** utility.
 
-First setup variables:
+First, setup variables:
 
 > export ENDPOINT_URL=http://192.168.0.10:5000
 
@@ -130,7 +130,7 @@ Add approved plugins:
 Add user for walle management:
 > walle-manage users add --user root --password root
 
-Now walle readu to run.
+Now walle ready to run.
 Run walle:
 
 > walle-service
@@ -146,7 +146,7 @@ Or use separate bash session. Don't fogot run
 
 if you using non default configration.
 
-Also you can use utulitie **tmux** for run several bash session in one ssh session.
+Also you can use utulity **tmux** for run several bash session in one ssh session.
 [More details about tmux.](https://tmux.github.io/)
 
 For testing is not neccessery use gunicorn.
