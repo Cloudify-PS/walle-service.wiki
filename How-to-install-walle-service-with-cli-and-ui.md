@@ -1,4 +1,5 @@
 This document describe how to install walle manually.
+This is can be useful for testing.
 
 This document describe how to install walle to the VM, but it can be used for installation on any machine with Linux. In this case you can skip first step.
 
@@ -56,7 +57,6 @@ Exit from cloudify enviroment
 > deactivate
 
 ## Install Walle
-
 
 Prepare virtual env for walle service 
 
