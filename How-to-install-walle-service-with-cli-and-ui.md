@@ -83,6 +83,27 @@ Install walle
 
 ### Configure walle
 
+Before use walle must be configured
+Walle has two type of configuration
+- Enviromen configuration
+- Database configuration
+
+### Enviroment configuration
+First we must configure envirment. This type of configuration is doing
+with envirment variables.
+
+Walle has default configuration. If you want change it,
+youm must wdit file ***configuration.sh**.
+And run one in each bash session.
+
+> source configuration.sh
+
+The custom configuration will be used.
+
+#### Database configuration
+
+This type is doing winth **walle-manage** utility.
+
 
 ### Install cli
 ### Install ui
