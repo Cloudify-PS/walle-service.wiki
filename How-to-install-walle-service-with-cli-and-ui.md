@@ -182,11 +182,15 @@ Install wallecfy:
 
 > git clone https://github.com/Cloudify-PS/cloudify-walle-cli
 
+> cd cloudify-walle-cli
+
+> pip install .
+
 **wallecfy** has similar commands as **cfy**.
 
 Also wallecfy repo contains simple example for testing.
 
-> cd walle-cli/examples
+> cd examples
 
 Edit inputs
 
@@ -208,11 +212,15 @@ Start execution
 
 Also you can use walle service with usual cloudify manager ui.
 
-Download ui:
+> mkdir www
 
-> wget ....
+> cd www
 
 Unpack it:
+
+Download ui:
+
+> wget https://github.com/kostya13/binary-archive/raw/master/walle-ui.tar.gz
 
 > tar zxvg walle-ui.tar.gz
 
@@ -222,7 +230,7 @@ Install nginx
 
 Stop service
 
-> service nginx stop
+> sudo service nginx stop
 
 Copy this to file /etc/nginx/sites-enabled/default:
 
@@ -241,14 +249,14 @@ Copy this to file /etc/nginx/sites-enabled/default:
        }
      location / {
       autoindex off;
-      root /home/ubuntu/www/walle/;
+      root /home/ubuntu/www/;
      }
     }
 
 
 Start service
 
-> service nginx start
+> sudo service nginx start
 
 In browser open **vm_ip**  
 
