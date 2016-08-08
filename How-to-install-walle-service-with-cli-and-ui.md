@@ -1,29 +1,29 @@
-This artile show how to install walle manually.
+This article show how to install walle manually.
 This is can be useful for testing.
 
 In this document will be shows how to install walle to the VM, but it can be used for installation on any machine with Linux. In this case you can skip first step.
 
 In this article Ubuntu distribution will be used.
 
-Script for more convient installation you can found at: ???????????
+Script for more convenient installation you can found in walle repository in folder **scripts**
 
-## Create virtial machine
-On any cloud platfotm, create VM with Ubuntu 14.04 atleast with 1CPU and 2Gb RAM.
+## Create virtual machine
+On any cloud platform, create VM with Ubuntu 14.04 at least with 1CPU and 2Gb RAM.
 This VM must have Floating IP address.
 Assume this VM has IP address **vm_ip**
 
 Login to the installed VM
 > ssh -i mykey.pem ubuntu@**vm_ip**  
 
-Ofcourse you must know private key **mykey.pem*
+Of course you must know private key **mykey.pem**
 
 All next steps will be doing on the VM.
 
 ## Install cloudify manager
-Each walle service works with cloudify manager. Thuse we must install one.
-If you have installed loudify manager, you can skip this step.
+Each walle service works with cloudify manager. Thus we must install one.
+If you have installed cloudify manager, you can skip this step.
 
-### Prepare enviroment
+### Prepare environment
 > cd ~
 
 > sudo apt-get install virtualenv
@@ -34,13 +34,19 @@ If you have installed loudify manager, you can skip this step.
 
 Install cloudify command line utility
 
-> wget get_clpodify.py
+> wget http://gigaspaces-repository-eu.s3.amazonaws.com/org/cloudify3/get-cloudify.py
 
 > python get_cloudify.py --version=3.4
 
 Clone repository with manager blueprint
 
-> git clone ......
+>git clone https://github.com/cloudify-cosmo/cloudify-manager-blueprints
+
+If you installed manager to the datacenterd hosting, you can use special version for this hosting.
+This is usual cloudify manager 3.4, with added option for using existing router and manager network.
+Also inputs has predefined IDs for image and flavor.
+
+> git clone https://github.com/kostya13/manager-blueprint-for-datacentred cloudify-manager-blueprints
 
 > cd .....
 
