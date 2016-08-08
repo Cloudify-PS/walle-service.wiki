@@ -19,6 +19,10 @@ Of course you must know private key **mykey.pem**
 
 All next steps will be doing on the VM.
 
+## Install required software
+
+> sudo apt-get install libxml2-dev libxslt1-dev python-virtualenv python-dev
+
 ## Install cloudify manager
 Each walle service works with cloudify manager. Thus we must install one.
 If you have installed cloudify manager, you can skip this step.
@@ -95,11 +99,16 @@ Walle has two type of configuration
 - Database configuration
 
 ### Enviroment configuration
-First we must configure enviroment. This type of configuration is doing
-with enviroment variables.
+First we must configure environment. This type of configuration is doing
+with environment variables.
 
-Walle has default configuration. If you want change it,
-youm must edit file ***configuration.sh**.
+Walle has default configuration.
+- Default database: SQlite
+- Default database file: /tmp/walle.db
+- Default log file: /tmp/walle-api.log
+
+If you want change it,
+you must edit file ***configuration.sh**.
 And run one in each bash session.
 
 > source configuration.sh
