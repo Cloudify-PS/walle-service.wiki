@@ -21,7 +21,11 @@ All next steps will be doing on the VM.
 
 ## Install required software
 
-> sudo apt-get install libxml2-dev libxslt1-dev python-virtualenv python-dev
+> sudo apt-get update
+
+> sudo apt-get upgrade
+
+> sudo apt-get install libxml2-dev libxslt1-dev python-virtualenv python-dev libpq-dev git
 
 ## Install cloudify manager
 Each walle service works with cloudify manager. Thus we must install one.
@@ -29,8 +33,6 @@ If you have installed cloudify manager, you can skip this step.
 
 ### Prepare environment
 > cd ~
-
-> sudo apt-get install virtualenv
 
 > virtualenv cloudifyenv
 
@@ -40,11 +42,11 @@ Install cloudify command line utility
 
 > wget http://gigaspaces-repository-eu.s3.amazonaws.com/org/cloudify3/get-cloudify.py
 
-> python get_cloudify.py --version=3.4
+> python get-cloudify.py --version=3.4
 
 Clone repository with manager blueprint
 
->git clone https://github.com/cloudify-cosmo/cloudify-manager-blueprints
+> git clone https://github.com/cloudify-cosmo/cloudify-manager-blueprints
 
 If you installed manager to the datacenterd hosting, you can use special version for this hosting.
 This is usual cloudify manager 3.4, with added option for using existing router and manager network.
@@ -52,15 +54,15 @@ Also inputs has predefined IDs for image and flavor.
 
 > git clone https://github.com/kostya13/manager-blueprint-for-datacentred cloudify-manager-blueprints
 
-> cd .....
+> cd cloudify-manager-blueprints
 
-Edit inputs file
+Edit inputs file:
 
->vi inputs-openstack.yaml
+>vi inputs.yaml
 
 Deploy cloudify manager
 
-> cfy bootstrap ....
+>  cfy bootstrap -p openstack-manager-blueprint.yaml -i inputs.yaml
 
 Exit from cloudify enviroment
 
@@ -81,7 +83,7 @@ Clone repo
 
 > git clone https://github.com/Cloudify-PS/walle-service
 
-> cd walle-service
+> cd walle-service/walle-api-server
 
 Install requirement packages
 
@@ -121,11 +123,11 @@ This type is doing with **walle-manage** utility.
 
 First, setup variables:
 
-> export ENDPOINT_URL=http://192.168.0.10:5000
+> export ENDPOINT_URL="https://compute.datacentred.io:5000"
 
-> export TENANT_NAME=admin
+> export TENANT_NAME="admin"
 
-> export CLOUDIFY_HOST=172.25.1.75
+> export CLOUDIFY_HOST="172.25.1.75"
 
 Prepare database:
 > walle-manage db upgrade
@@ -168,6 +170,8 @@ For testing is not neccessery use gunicorn.
 But if you want it, it can be installed and used:
 > pip install gunicorn
 
+> source configuration.sh
+
 > gunicorn -w ${WALLE_WORKERS} -b ${WALLE_HOST}:${WALLE_PORT} walle_api_server.cli.app:app
 
 ### Install cli
@@ -176,7 +180,7 @@ For interact with walle service you must have atleast cli utility.
 Install wallecfy:
 > cd ~
 
-> git clone ......
+> git clone https://github.com/Cloudify-PS/cloudify-walle-cli
 
 **wallecfy** has similar commands as **cfy**.
 
