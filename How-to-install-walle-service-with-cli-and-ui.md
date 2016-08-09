@@ -202,7 +202,7 @@ Upload blueprint
 
 Create deployment
 
-> wallecfy deployments crate -d nodecellar -b nodecellar -i inputs.yaml
+> wallecfy deployments create -d nodecellar -b nodecellar -i inputs.yaml
 
 Start execution
 
