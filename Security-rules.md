@@ -10,15 +10,16 @@ If we want create user as walle administrator, we must add user id to special ta
 
 # Assign user as administrator
 
-For get 'administrator' role, we must add user to 'userright' table with right 'admin'.
+Add user to 'userright' table with right 'admin'.
 
 > walle-manage userright add ....
 
 Also we can add right 'plugin' and 'tenant', for ability edit tables 'approved_plugins' and 'tenants'.
+Therefore admin can be 'readonly'. In this case admin can only view overall information.
 
 ## What user can do
 
-* view data, belongs to user's tenant: blueprints, deployment, executions, event.
+* view data belongs to user's tenant: blueprints, deployment, executions, event.
 * operate with blueprints and deployments: upload, create, delete
 * start and stop execution
 
